@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resultado da Distribuição</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 200%;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #003366;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            background-color: #003366;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Resultado da Distribuição</h1>
+        {% if total_alunos == 0 %}
+            <p>Nenhuma escola cadastrada ou nenhum aluno informado.</p>
+        {% else %}
+            <p><strong>Total de alunos:</strong> {{ total_alunos }}</p>
+            <table>
+                <tr>
+                    <th>Escola</th>
+                    <th>Localização</th>
+                    <th>Modalidade</th>
+                    <th>Alunos</th>
+                    <th>Arroz (kg)</th>
+                    <th>Feijão (kg)</th>
+                    <th>Leite (unidades)</th>
+                </tr>
+                {% for item in distribuicao %}
+                <tr>
+                    <td>{{ item.nome }}</td>
+                    <td>{{ item.localizacao }}</td>
+                    <td>{{ item.modalidade }}</td>
+                    <td>{{ item.quantidade_alunos }}</td>
+                    <td>{{ item.arroz }}</td>
+                    <td>{{ item.feijao }}</td>
+                    <td>{{ item.leite }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            <h3>Total Necessário</h3>
+            <ul>
+                <li>Arroz: {{ total_arroz }} kg</li>
+                <li>Feijão: {{ total_feijao }} kg</li>
+                <li>Leite: {{ total_leite }} unidades</li>
+            </ul>
+            <h3>Estoque Atual</h3>
+            <table>
+                <tr>
+                    <th>Produto</th>
+                    <th>Quantidade</th>
+                </tr>
+                {% for item in estoque %}
+                <tr>
+                    <td>{{ item['produto'] }}</td>
+                    <td>{{ item['quantidade'] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+        <a href="/">Voltar</a>
+    </div>
+</body>
+</html>

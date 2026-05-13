@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sistema de Gestão da Merenda Escolar</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            background-image: url('/static/texture.PNG');
+            background-repeat: repeat;
+            background-size: auto;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #003366;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header-content {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header-content img {
+            width: 80px;
+            height: auto;
+            border-radius: 8px;
+            background: white;
+            padding: 5px;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background-color: #003366;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th {
+            background-color: #003366;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <img src="/static/logo bacuri.png" alt="Logo Prefeitura de Bacuri">
+            <div>
+                <h1>Sistema de Gestão da Merenda Escolar</h1>
+                <p>Secretaria Municipal de Educação de Bacuri - MA</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>Dashboard</h2>
+            <p><strong>Escolas cadastradas:</strong> {{ num_escolas }}</p>
+            <p><strong>Alunos atendidos:</strong> {{ total_alunos }}</p>
+            <p><strong>Modalidades cadastradas:</strong> {{ modalidades|length }}</p>
+            <ul>
+                {% for modalidade in modalidades %}
+                    <li>{{ modalidade[0] }}: {{ modalidade[1] }} escola(s)</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Cadastro de Escolas</h2>
+            <form action="/cadastrar_escola" method="POST">
+                <input type="text" name="nome" placeholder="Nome da Escola" required>
+                <input type="text" name="localizacao" placeholder="Localização" required>
+                <select name="modalidade">
+                    <option>Educação Infantil</option>
+                    <option>Ensino Fundamental</option>
+                    <option>EJA</option>
+                </select>
+                <input type="number" name="quantidade_alunos" placeholder="Quantidade de Alunos" min="0" required>
+                <button type="submit">Cadastrar Escola</button>
+            </form>
+
+            <h3>Escolas Cadastradas</h3>
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Localização</th>
+                    <th>Modalidade</th>
+                    <th>Alunos</th>
+                </tr>
+                {% for escola in escolas %}
+                <tr>
+                    <td>{{ escola[0] }}</td>
+                    <td>{{ escola[1] }}</td>
+                    <td>{{ escola[2] }}</td>
+                    <td>{{ escola[3] }}</td>
+                    <td>{{ escola[4] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Dados de Alunos por Escola</h2>
+            <p>O cadastro de alunos agora é feito diretamente junto com a escola.</p>
+        </div>
+
+        <div class="card">
+            <h2>Controle de Estoque</h2>
+            <table>
+                <tr>
+                    <th>Produto</th>
+                    <th>Quantidade</th>
+                </tr>
+                {% for item in estoque %}
+                <tr>
+                    <td>{{ item['produto'] }}</td>
+                    <td>{{ item['quantidade'] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Distribuição Automática</h2>
+            <p>O cálculo de distribuição será feito usando a quantidade de alunos cadastrados em cada escola.</p>
+            <form action="/distribuicao" method="POST">
+                <button type="submit">Calcular Distribuição</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
