@@ -1,0 +1,90 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                  SISTEMA DE GESTÃO DA MERENDA ESCOLAR                         ║
+║                         Guia Rápido de Uso                                    ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+📋 CREDENCIAIS DE ACESSO
+═══════════════════════════════════════════════════════════════════════════════
+
+👩‍⚕️ NUTRICIONISTA
+  Email:     nutricionista@escola.com
+  Senha:     12345678
+  
+  Pode:
+  ✓ Cadastrar escolas
+  ✓ Registrar alunos por escola
+  ✓ Calcular distribuição de alimentos
+  ✓ Visualizar relatório de distribuição
+
+📦 ESTOQUISTA
+  Email:     estoquista@escola.com
+  Senha:     12345678
+  
+  Pode:
+  ✓ Adicionar alimentos ao estoque
+  ✓ Remover alimentos do estoque
+  ✓ Visualizar quantidade de alimentos disponíveis
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 COMO INICIAR A APLICAÇÃO
+═══════════════════════════════════════════════════════════════════════════════
+
+Opção 1: Clique duplo em "iniciar.bat"
+Opção 2: Execute no terminal:
+         python sistema_merenda_escolar_flask_python.py
+
+A aplicação estará disponível em: http://localhost:5000
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 FLUXO DE TRABALHO
+═══════════════════════════════════════════════════════════════════════════════
+
+1. NUTRICIONIST A PREPARA OS DADOS:
+   ├─ Cadastra escolas com número de alunos
+   ├─ Calcula a distribuição necessária
+   └─ Visualiza o relatório
+
+2. ESTOQUISTA GERENCIA ALIMENTOS:
+   ├─ Recebe os alimentos e adiciona ao estoque
+   ├─ Acompanha a saída de alimentos
+   └─ Verifica disponibilidade
+
+3. NUTRICIONISTA ACOMPANHA:
+   └─ Consulta se há estoque suficiente
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📝 INFORMAÇÕES IMPORTANTES
+═══════════════════════════════════════════════════════════════════════════════
+
+• Os dados são salvos em: merenda.db
+• Cada usuário só vê opções de seu perfil
+• As senhas são criptografadas e seguras
+• O cálculo de distribuição é automático:
+  - Arroz: 2 kg por aluno
+  - Feijão: 1 kg por aluno
+  - Leite: 1 unidade por aluno
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 DICAS DE USO
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Use nomes claros para identificar as escolas
+✓ Sempre atualize o número de alunos antes de calcular
+✓ Registre adições e remoções de alimentos no mesmo dia
+✓ Clique em "Sair" para desconectar
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❓ PROBLEMAS?
+═══════════════════════════════════════════════════════════════════════════════
+
+Se a aplicação não abrir:
+1. Verifique se Python está instalado
+2. Instale as dependências: pip install flask werkzeug
+3. Tente executar novamente
+
+═══════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,271 @@
+GUIA: COMO PERSONALIZAR O SISTEMA
+
+═══════════════════════════════════════════════════════════════════════════════
+
+1️⃣ MUDAR A SENHA PADRÃO
+═══════════════════════════════════════════════════════════════════════════════
+
+Se deseja alterar a senha padrão (12345678) para outra:
+
+PASSO 1: Abra database.py
+PASSO 2: Procure pela função _seed_usuarios() (por volta da linha 60)
+PASSO 3: Substitua '12345678' pela nova senha
+
+Antes:
+   senha_hash = generate_password_hash('12345678')
+
+Depois:
+   senha_hash = generate_password_hash('sua_nova_senha_aqui')
+
+PASSO 4: Delete o arquivo merenda.db (se existir) para regenerar com novo hash
+PASSO 5: Reinicie a aplicação
+
+OBS: A senha será automaticamente criptografada na criação!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+2️⃣ ADICIONAR NOVOS USUÁRIOS
+═══════════════════════════════════════════════════════════════════════════════
+
+Para adicionar um novo usuário, você pode:
+
+OPÇÃO 1: Via Interface (Futuro)
+- Criar uma página de admin para cadastro de usuários
+
+OPÇÃO 2: Via Código
+1. Abra database.py
+2. Adicione um método para criar usuário:
+
+   def criar_usuario(self, email, senha, tipo):
+       senha_hash = generate_password_hash(senha)
+       with self.get_connection() as conn:
+           cursor = conn.cursor()
+           cursor.execute(
+               'INSERT INTO usuarios(email, senha, tipo) VALUES (?, ?, ?)',
+               (email, senha_hash, tipo)
+           )
+           conn.commit()
+
+3. Use em um script:
+
+   from database import Database
+   db = Database()
+   db.criar_usuario('novo_usuario@escola.com', '12345678', 'nutricionista')
+
+═══════════════════════════════════════════════════════════════════════════════
+
+3️⃣ MUDAR CORES DO SISTEMA
+═══════════════════════════════════════════════════════════════════════════════
+
+A cor primária é #003366 (azul escuro)
+
+Para mudar:
+
+1. Edite templates/login.html
+   Procure por: #003366 e substitua pela cor desejada
+
+2. Edite templates/home.html
+   Procure por: #003366 e substitua pela cor desejada
+
+3. Edite templates/acesso_negado.html
+   Procure por: #667eea e #764ba2 e substitua
+
+Cores sugeridas:
+- Verde: #2E7D32
+- Vermelho: #C62828
+- Roxo: #6A1B9A
+- Laranja: #E65100
+- Azul: #1565C0
+
+═══════════════════════════════════════════════════════════════════════════════
+
+4️⃣ ADICIONAR NOVOS ALIMENTOS AO ESTOQUE
+═══════════════════════════════════════════════════════════════════════════════
+
+Atualmente existem: Arroz, Feijão, Leite
+
+Para adicionar um novo alimento (Ex: Feijão Carioca):
+
+PASSO 1: Edite database.py na função _seed_estoque():
+
+   cursor.executemany(
+       'INSERT INTO estoque(produto, quantidade) VALUES (?, ?)',
+       [
+           ('Arroz', 300),
+           ('Feijão', 120),
+           ('Leite', 40),
+           ('Feijão Carioca', 50)  # ← Adicione aqui
+       ]
+   )
+
+PASSO 2: Edite templates/home.html na seção do Estoquista:
+
+   <select name="produto" required>
+       <option value="">-- Selecione o Produto --</option>
+       <option>Arroz</option>
+       <option>Feijão</option>
+       <option>Leite</option>
+       <option>Feijão Carioca</option>  <!-- Adicione aqui -->
+   </select>
+
+PASSO 3: Delete merenda.db e reinicie
+
+═══════════════════════════════════════════════════════════════════════════════
+
+5️⃣ MUDAR CÁLCULO DE DISTRIBUIÇÃO
+═══════════════════════════════════════════════════════════════════════════════
+
+O cálculo atual é:
+- Arroz: 2 kg por aluno
+- Feijão: 1 kg por aluno
+- Leite: 1 unidade por aluno
+
+Para mudar, edite school_app.py na função distribuicao():
+
+   Antes:
+   arroz = quantidade * 2
+   feijao = quantidade * 1
+   leite = quantidade * 1
+
+   Depois (exemplo - Arroz: 3 kg):
+   arroz = quantidade * 3
+   feijao = quantidade * 1
+   leite = quantidade * 1
+
+Ou se preferir dinâmico:
+
+   taxa_arroz = 2
+   taxa_feijao = 1
+   taxa_leite = 1
+   
+   arroz = quantidade * taxa_arroz
+   feijao = quantidade * taxa_feijao
+   leite = quantidade * taxa_leite
+
+═══════════════════════════════════════════════════════════════════════════════
+
+6️⃣ ADICIONAR NOVAS MODALIDADES DE ESCOLA
+═══════════════════════════════════════════════════════════════════════════════
+
+Atualmente existem:
+- Educação Infantil
+- Ensino Fundamental
+- EJA
+
+Para adicionar, edite templates/home.html:
+
+   <select name="modalidade" required>
+       <option value="">-- Selecione a Modalidade --</option>
+       <option>Educação Infantil</option>
+       <option>Ensino Fundamental</option>
+       <option>EJA</option>
+       <option>Ensino Médio</option>  <!-- Adicione aqui -->
+   </select>
+
+═══════════════════════════════════════════════════════════════════════════════
+
+7️⃣ GERAR RELATÓRIO EM PDF (FUTURO)
+═══════════════════════════════════════════════════════════════════════════════
+
+Para adicionar funcionalidade de exportar para PDF:
+
+1. Instale: pip install reportlab
+
+2. Crie novo arquivo: export_pdf.py
+
+3. Implemente função para gerar PDF da distribuição
+
+4. Adicione botão na página de distribuição
+
+═══════════════════════════════════════════════════════════════════════════════
+
+8️⃣ ADICIONAR ADMIN PARA GERENCIAR USUÁRIOS
+═══════════════════════════════════════════════════════════════════════════════
+
+Para criar uma interface de admin:
+
+1. Crie um terceiro tipo de usuário: "admin"
+
+2. Implemente rota /admin que só admin pode acessar
+
+3. Adicione funcionalidades para:
+   - Ver todos os usuários
+   - Criar novos usuários
+   - Deletar usuários
+   - Mudar tipos de usuários
+   - Resetar senhas
+
+Exemplo de rota:
+
+   @self.app.route('/admin/usuarios')
+   @self._login_required('admin')
+   def listar_usuarios():
+       usuarios = self.database.fetchall('SELECT * FROM usuarios')
+       return render_template('admin_usuarios.html', usuarios=usuarios)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+9️⃣ BACKUP E RESTAURAÇÃO
+═══════════════════════════════════════════════════════════════════════════════
+
+Fazer backup do banco de dados:
+
+   Windows:
+   copy merenda.db merenda_backup.db
+
+   Linux/Mac:
+   cp merenda.db merenda_backup.db
+
+Restaurar de um backup:
+
+   Windows:
+   copy merenda_backup.db merenda.db
+
+   Linux/Mac:
+   cp merenda_backup.db merenda.db
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔟 LOG DE ATIVIDADES (FUTURO)
+═══════════════════════════════════════════════════════════════════════════════
+
+Para rastrear quem fez o quê:
+
+1. Crie tabela de logs:
+
+   CREATE TABLE logs (
+       id INTEGER PRIMARY KEY AUTOINCREMENT,
+       usuario_id INTEGER,
+       acao TEXT,
+       tabela TEXT,
+       data_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+   )
+
+2. Registre ações:
+
+   - Cadastro de escola
+   - Adição de alimento
+   - Remoção de alimento
+   - Login/Logout
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📝 DICAS IMPORTANTES:
+
+✓ Sempre faça backup antes de fazer mudanças
+✓ Teste as mudanças em ambiente de desenvolvimento
+✓ Delete merenda.db para resetar para padrão
+✓ As senhas são criptografadas automaticamente
+✓ Valide entrada de dados (não feito completamente aqui)
+✓ Considere adicionar validação mais rigorosa
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❓ PRECISA DE MAIS AJUDA?
+
+Consulte a documentação:
+- LOGIN_README.md
+- GUIA_RAPIDO.txt
+- FLUXOGRAMA.txt
+
+═══════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,246 @@
+MAPA DE FLUXO DO SISTEMA DE LOGIN
+
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          ACESSO AO SISTEMA                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+                           Usuário acessa:
+                        http://localhost:5000
+                               │
+                               │
+                         ┌─────▼─────┐
+                         │Autenticado?│
+                         └─────┬─────┘
+                         /           \
+                    Não/              \Sim
+                   /                    \
+              ┌────▼──────┐        ┌────▼─────┐
+              │ /login    │        │ HOME     │
+              │ (Página   │        │ (Home do │
+              │  de Login)│        │  usuário)│
+              └───────────┘        └──────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        PÁGINA DE LOGIN (/login)                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+        ┌──────────────────────────────────┐
+        │  FORMULÁRIO DE LOGIN             │
+        ├──────────────────────────────────┤
+        │  📧 Email:    [_______________]  │
+        │  🔑 Senha:    [_______________]  │
+        │                                  │
+        │         [ Entrar ]               │
+        │                                  │
+        │  Credenciais de Teste:           │
+        │  nutricionista@escola.com        │
+        │  estoquista@escola.com           │
+        │  Senha: 12345678                 │
+        └──────────────────────────────────┘
+                       │
+                   Submeter
+                       │
+                ┌──────▼──────┐
+                │ Autenticar  │
+                │ Credenciais │
+                └──────┬──────┘
+                  /         \
+           Sucesso/           \Erro
+          /                      \
+     ┌────▼──────┐        ┌──────▼──────┐
+     │ Criar     │        │ Exibir erro │
+     │ Sessão    │        │"Email ou    │
+     │           │        │ senha       │
+     │ Redirecio-│        │ inválidos"  │
+     │ nar para  │        │             │
+     │ HOME      │        │ Voltar à    │
+     └───────────┘        │ página de   │
+                          │ login       │
+                          └─────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        HOME DO SISTEMA (/)                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+        ┌─────────────────────────────────────┐
+        │     HEADER (Usuário + Sair)         │
+        │  Usuário: nutricionista@escola.com  │
+        │  Tipo: [NUTRICIONISTA]              │
+        │                        [ Sair ]     │
+        └─────────────────────────────────────┘
+                          │
+                ┌─────────▼──────────┐
+                │ Qual é o tipo?     │
+                └─────────┬──────────┘
+             /                        \
+    Nutricionista/                      \Estoquista
+       /                                  \
+   ┌──▼──────────────┐            ┌──────▼───────────┐
+   │ÁREA NUTRICIONISTA│            │ ÁREA ESTOQUISTA  │
+   ├──────────────────┤            ├──────────────────┤
+   │                  │            │                  │
+   │ Dashboard        │            │ Dashboard        │
+   │ ├─ Escolas       │            │ ├─ Estoque Atual │
+   │ ├─ Alunos        │            │ └─ Produtos      │
+   │ └─ Modalidades   │            │                  │
+   │                  │            │ Adicionar        │
+   │ Cadastro Escolas │            │ Alimentos        │
+   │ ├─ Nome          │            │ ├─ Produto       │
+   │ ├─ Localização   │            │ ├─ Quantidade    │
+   │ ├─ Modalidade    │            │ └─ [Adicionar]   │
+   │ ├─ Nº Alunos     │            │                  │
+   │ └─ [Cadastrar]   │            │ Remover          │
+   │                  │            │ Alimentos        │
+   │ Tabela Escolas   │            │ ├─ Produto       │
+   │ └─ Listar todas  │            │ ├─ Quantidade    │
+   │                  │            │ └─ [Remover]     │
+   │ Cálc.Distribuição│            │                  │
+   │ └─ [Calcular]    │            │ Tabela Estoque   │
+   │                  │            │ └─ Listar todos  │
+   └──────────────────┘            └──────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    FLUXO DE NUTRICIONISTA                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+   Cadastra Escola
+        │
+        ▼
+   Database: INSERT
+   (escolas)
+        │
+        ▼
+   Volta para HOME
+        │
+        ▼
+   Clica "Calcular"
+        │
+        ▼
+   GET /distribuicao
+        │
+        ▼
+   Sistema calcula:
+   ├─ Arroz = Alunos × 2
+   ├─ Feijão = Alunos × 1
+   └─ Leite = Alunos × 1
+        │
+        ▼
+   Exibe Página:
+   ├─ Tabela de distribuição
+   ├─ Total necessário
+   └─ Comparação com estoque
+
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    FLUXO DE ESTOQUISTA                                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+   Opção 1: ADICIONAR ALIMENTO
+        │
+        ▼
+   Seleciona Produto
+        │
+        ▼
+   Informa Quantidade
+        │
+        ▼
+   POST /atualizar_estoque
+        │
+        ▼
+   Database: UPDATE
+   (estoque: quantidade = quantidade + X)
+        │
+        ▼
+   Volta para HOME
+   com quantidade aumentada
+
+   ─────────────────────────────────────────
+
+   Opção 2: REMOVER ALIMENTO
+        │
+        ▼
+   Seleciona Produto
+        │
+        ▼
+   Informa Quantidade
+        │
+        ▼
+   POST /remover_alimento
+        │
+        ▼
+   Database: UPDATE
+   (estoque: quantidade = MAX(0, quantidade - X))
+        │
+        ▼
+   Volta para HOME
+   com quantidade diminuída
+
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                       LOGOUT                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+   Clica "Sair"
+        │
+        ▼
+   GET /logout
+        │
+        ▼
+   Limpa Sessão
+        │
+        ▼
+   Redireciona para /login
+        │
+        ▼
+   Volta à página de login
+
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                  VERIFICAÇÃO DE PERMISSÕES                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Usuario tenta acessar rota protegida?
+        │
+    ┌───▼────────────────┐
+    │ Tem sessão ativa?  │
+    └───┬────────────┬───┘
+       Não           Sim
+        │             │
+        ▼             ▼
+    Redireciona   ┌─────────────────┐
+    para /login   │ É tipo certo?   │
+                  └─┬──────────┬────┘
+               Não  │          │ Sim
+                    ▼          ▼
+               /acesso_   Executa a
+               negado     função
+
+═══════════════════════════════════════════════════════════════════════════════
+
+TABELA DE ROTAS PROTEGIDAS
+
+┌──────────────────────┬──────────┬────────────────────┐
+│ Rota                 │ Método   │ Requer             │
+├──────────────────────┼──────────┼────────────────────┤
+│ /                    │ GET      │ Login (qualquer)   │
+│ /login               │ GET/POST │ Sem proteção       │
+│ /logout              │ GET      │ Login              │
+│ /acesso_negado       │ GET      │ Sem proteção       │
+│ /cadastrar_escola    │ POST     │ Nutricionista      │
+│ /distribuicao        │ GET/POST │ Nutricionista      │
+│ /atualizar_estoque   │ POST     │ Estoquista         │
+│ /remover_alimento    │ POST     │ Estoquista         │
+└──────────────────────┴──────────┴────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
