@@ -1,4 +1,5 @@
 from sqlite3 import connect, Row
+from werkzeug.security import generate_password_hash, check_password_hash
 
 
 class Database:
@@ -19,6 +20,7 @@ class Database:
             self._create_tables(cursor)
             self._migrate_old_alunos(cursor)
             self._seed_estoque(cursor)
+            self._seed_usuarios(cursor)
 
     def _create_tables(self, cursor):
         cursor.execute('''
@@ -36,6 +38,16 @@ class Database:
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 produto TEXT NOT NULL,
                 quantidade INTEGER NOT NULL
+            )
+        ''')
+
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS usuarios (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                email TEXT UNIQUE NOT NULL,
+                senha TEXT NOT NULL,
+                tipo TEXT NOT NULL,
+                criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         ''')
 
@@ -76,6 +88,20 @@ class Database:
                 ]
             )
 
+    def _seed_usuarios(self, cursor):
+        cursor.execute('SELECT COUNT(*) FROM usuarios')
+        usuarios_count = cursor.fetchone()[0]
+        if usuarios_count == 0:
+            senha_hash = generate_password_hash('12345678')
+            cursor.executemany(
+                'INSERT INTO usuarios(email, senha, tipo) VALUES (?, ?, ?)',
+                [
+                    ('nutricionista@escola.com', senha_hash, 'nutricionista'),
+                    ('estoquista@escola.com', senha_hash, 'estoquista')
+                ]
+            )
+            cursor.connection.commit()
+
     def fetchall(self, query, params=()):
         with self.get_connection() as conn:
             cursor = conn.cursor()
@@ -109,3 +135,12 @@ class Database:
 
     def modalidades_por_escola(self):
         return self.fetchall('SELECT modalidade, COUNT(*) FROM escolas GROUP BY modalidade')
+
+    def autenticar_usuario(self, email, senha):
+        usuario = self.fetchone('SELECT * FROM usuarios WHERE email = ?', (email,))
+        if usuario and check_password_hash(usuario['senha'], senha):
+            return {'id': usuario['id'], 'email': usuario['email'], 'tipo': usuario['tipo']}
+        return None
+
+    def get_usuario_by_email(self, email):
+        return self.fetchone('SELECT * FROM usuarios WHERE email = ?', (email,))

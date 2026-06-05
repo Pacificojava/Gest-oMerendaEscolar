@@ -1,0 +1,133 @@
+RESUMO DAS ALTERAÇÕES - SISTEMA DE LOGIN
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ ARQUIVOS MODIFICADOS:
+
+1. database.py
+   ├─ Adicionado import de werkzeug.security
+   ├─ Criada tabela "usuarios" com campos: id, email, senha, tipo, criado_em
+   ├─ Adicionado método _seed_usuarios() para criar usuários padrão
+   ├─ Adicionado método autenticar_usuario() para verificar credenciais
+   └─ Adicionado método get_usuario_by_email() para buscar usuários
+
+2. school_app.py
+   ├─ Adicionado import de session e functools.wraps
+   ├─ Configurada chave secreta da aplicação
+   ├─ Criado decorator _login_required() para proteger rotas
+   ├─ Adicionadas rotas:
+   │  ├─ /login (GET/POST) - página de login
+   │  ├─ /logout - desconexão de usuário
+   │  └─ /acesso_negado - página para acesso não autorizado
+   ├─ Modificadas rotas existentes para exigir autenticação
+   ├─ Separadas funcionalidades por perfil de usuário
+   ├─ Adicionado método atualizar_estoque()
+   └─ Adicionado método remover_alimento()
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ ARQUIVOS CRIADOS:
+
+1. templates/login.html
+   └─ Página de login com formulário de autenticação
+      ├─ Campo de email
+      ├─ Campo de senha
+      ├─ Exibição de credenciais de teste
+      └─ Design responsivo
+
+2. templates/acesso_negado.html
+   └─ Página informando acesso negado
+      ├─ Mensagem clara
+      └─ Link para voltar
+
+3. LOGIN_README.md
+   └─ Documentação completa do sistema de login
+      ├─ Credenciais de acesso
+      ├─ Funcionalidades por perfil
+      ├─ Estrutura do banco de dados
+      └─ Instruções de uso
+
+4. GUIA_RAPIDO.txt
+   └─ Guia rápido de uso
+      ├─ Credenciais
+      ├─ Como iniciar
+      ├─ Fluxo de trabalho
+      └─ Dicas de uso
+
+5. iniciar.bat
+   └─ Script para iniciar a aplicação no Windows
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ ARQUIVO ATUALIZADO:
+
+templates/home.html
+├─ Adicionado header com informações do usuário
+├─ Botão de logout no canto superior direito
+├─ Separação visual de áreas por perfil
+├─ Seção específica para Nutricionista:
+│  ├─ Cadastro de escolas
+│  ├─ Cálculo de distribuição
+│  └─ Visualização de escolas
+├─ Seção específica para Estoquista:
+│  ├─ Adicionar alimentos
+│  ├─ Remover alimentos
+│  └─ Visualizar estoque
+└─ Design melhorado com cores e estilos
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔐 CREDENCIAIS PADRÃO CRIADAS AUTOMATICAMENTE:
+
+Nutricionista:
+├─ Email: nutricionista@escola.com
+└─ Senha: 12345678
+
+Estoquista:
+├─ Email: estoquista@escola.com
+└─ Senha: 12345678
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 FUNCIONALIDADES POR PERFIL:
+
+NUTRICIONISTA:
+✓ Cadastrar escolas
+✓ Registrar quantidade de alunos
+✓ Calcular distribuição automática
+✓ Visualizar necessidade de alimentos por escola
+✓ Comparar com estoque disponível
+
+ESTOQUISTA:
+✓ Adicionar alimentos ao estoque
+✓ Remover alimentos do estoque
+✓ Visualizar quantidade de alimentos
+✓ Registrar entrada e saída de produtos
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🛡️ RECURSOS DE SEGURANÇA:
+
+✓ Senhas criptografadas com PBKDF2 (werkzeug)
+✓ Autenticação obrigatória para acessar funcionalidades
+✓ Proteção de rotas baseada em tipo de usuário
+✓ Sessões seguras do Flask
+✓ Mensagens de erro genéricas (não revelam se email existe)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 COMO USAR:
+
+1. Execute: python sistema_merenda_escolar_flask_python.py
+   Ou clique em: iniciar.bat
+
+2. Acesse em seu navegador: http://localhost:5000
+
+3. Faça login com as credenciais acima
+
+4. Use conforme seu perfil (nutricionista ou estoquista)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✨ O SISTEMA ESTÁ PRONTO PARA USO!
+
